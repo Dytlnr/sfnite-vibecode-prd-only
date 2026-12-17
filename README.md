@@ -57,7 +57,50 @@ Versi ini mencakup kebutuhan dan perilaku prototipe setelah revisi yang dibahas 
 
 SFNite Industries membutuhkan pencatatan yang saling terhubung untuk barang dan stok, pesanan, pembayaran, piutang, member, serta keuangan. Pencatatan yang tersebar dapat menyulitkan kasir memeriksa ketersediaan barang, menghitung tagihan, dan mengetahui sisa pembayaran. Pemilik juga membutuhkan informasi transaksi dan laporan yang dapat ditinjau berdasarkan data pada sistem.
 
-Prototipe ini menggabungkan alur tersebut dalam satu aplikasi web dengan akses Admin/Pemilik dan Kasir. Kebutuhan dan perilaku yang dijelaskan pada PRD ini merujuk pada fitur prototipe yang telah dibangun. Prototipe dicoba oleh P1 (pemilik) dan K1 (kasir) dalam satu iterasi evaluasi; wawancara evaluasi dilakukan pada 12 November 2026.
+Prototipe ini menggabungkan alur tersebut dalam satu aplikasi web dengan akses Admin/Pemilik dan Kasir. Kebutuhan dan perilaku yang dijelaskan pada PRD ini merujuk pada fitur prototipe yang telah dibangun. Evaluasi dilakukan dalam dua iterasi: evaluasi awal bersama P1 (pemilik) dan K1 (kasir) pada 12 November 2026, lalu klarifikasi lanjutan bersama P1 pada 23 November 2026.
+
+### Riwayat Masukan Pengguna dan Perbaikan Prototipe (Tabel 4.2)
+
+| Iterasi | Tanggal | Narasumber | Masukan Pengguna | Perbaikan yang Dilakukan | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 12 November 2026 | P1 | Informasi jumlah sisa poin member perlu ditampilkan. | Informasi saldo poin member ditambahkan pada sistem. | Selesai |
+| 1 | 12 November 2026 | P1 | Poin member diharapkan bertambah otomatis dari transaksi. | Poin ditambahkan otomatis berdasarkan pengaturan poin setelah pesanan lunas. | Selesai |
+| 1 | 12 November 2026 | P1 dan K1 | Nominal DP perlu dapat disesuaikan dengan kesanggupan konsumen tanpa persentase tetap. | Nominal DP dapat dimasukkan manual dan persentasenya menyesuaikan nominal tersebut, dengan batas minimal 60% dan maksimal 100% sesuai SOP pemilik. | Selesai |
+| 1 | 12 November 2026 | P1 | Diperlukan pencatatan pengeluaran usaha, seperti pembelian bahan dan pembayaran listrik. | Pengeluaran operasional dapat dicatat melalui fitur Catat Pengeluaran. Pembelian barang yang dicatat melalui Barang Masuk tercatat sebagai pengeluaran. | Selesai |
+| 1 | 12 November 2026 | K1 | Total pada nota tidak sesuai dengan total data pesanan yang dimasukkan pada pesanan baru. | Perhitungan total pada nota diperbaiki agar sesuai dengan rincian dan total pesanan yang dimasukkan. | Selesai |
+| 1 | 12 November 2026 | K1 | Nota perlu mencantumkan jenis layanan dan rincian pesanan. | Nota diperbarui agar mencantumkan jenis layanan serta rincian pesanan, termasuk nama item dan spesifikasi seperti ukuran, gramasi, tinta, dan warna. | Selesai |
+| 1 | 12 November 2026 | K1 | Pilihan jenis pesanan (seperti kaos polos dan tote bag) serta jenis bahan di bagian atas menu pesanan baru membingungkan. Pengaturan bagian ini dilakukan Admin sesuai stok. | Petunjuk ditambahkan pada pilihan barang dan spesifikasi pesanan agar lebih mudah dipahami. | Selesai |
+| 2 | 23 November 2026 | P1 | Barang yang dibeli biasanya berupa kain, bukan kaos polos. Nama kain perlu dapat dimasukkan langsung saat mencatat barang masuk. | Form Barang Masuk menerima nama kain secara manual dan membuatnya sebagai item inventori jenis Kain. | Diterapkan; pengujian aplikasi belum dilakukan |
+| 2 | 23 November 2026 | P1 | Satuan kain yang dibeli dapat berupa meter atau gulungan. | Form Barang Masuk menyediakan pilihan satuan meter atau gulungan. Jumlah dan harga modal mengikuti satuan yang dipilih. | Diterapkan; pengujian aplikasi belum dilakukan |
+| 2 | 23 November 2026 | P1 | Pesanan Maklon sablon perlu dicatat sebagai layanan tersendiri ketika pelanggan membawa barang sendiri, dengan biaya jasa yang dapat dimasukkan manual dan tanpa mengurangi stok barang. | Pilihan Maklon sablon saja ditambahkan. Maklon dicatat sebagai satu layanan pada keranjang dan nota dengan biaya manual, tanpa mengurangi stok barang. | Diterapkan; pengujian aplikasi belum dilakukan |
+| 2 | 23 November 2026 | P1 | Jenis tinta perlu dipilih saat pesanan menggunakan jasa sablon, tetapi tidak perlu ditampilkan pada transaksi barang tanpa sablon. | Pilihan Jenis Tinta hanya ditampilkan dan diwajibkan ketika transaksi barang menyertakan jasa sablon; validasi dan perhitungan biayanya mengikuti kondisi tersebut. | Diterapkan; pengujian aplikasi belum dilakukan |
+
+Keterangan: P1 = pemilik; K1 = kasir. Masukan Iterasi 1 berasal dari evaluasi prototipe pada 12 November 2026. Masukan Iterasi 2 merupakan klarifikasi P1 pada 23 November 2026. Status “Diterapkan” menyatakan perubahan sudah dibuat pada kode; status tersebut tidak menyatakan pengujian aplikasi telah dilakukan.
+
+### Hasil Black Box Testing (Tabel 4.3)
+
+| No. | Fungsi | Skenario / Masukan | Hasil yang Diharapkan | Hasil Aktual | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Login | Email dan password valid | Sesi login dibuat; Admin ke Dashboard, Kasir ke Data Orderan. | Admin berhasil masuk dan diarahkan ke Dashboard, sedangkan Kasir diarahkan ke Data Orderan. Sesi login berhasil dibuat. | Sesuai |
+| 2 | Login | Email atau password salah | Pesan kesalahan tampil; tetap di halaman login. | Sistem menolak login, menampilkan pesan kesalahan, dan tetap berada di halaman login tanpa membuat sesi pengguna. | Sesuai |
+| 3 | Pengelolaan barang dan jenis barang | Admin menambah, mengubah, atau menghapus data dengan isian valid. | Data tersimpan dan tampil pada Daftar Barang. | Data barang dan jenis barang berhasil ditambah, diubah, atau dihapus oleh Admin. Perubahan tersimpan dan tampil pada halaman Daftar Barang. | Sesuai |
+| 4 | Barang masuk | Barang, jumlah minimal 1, harga modal, dan tanggal valid. | Catatan tersimpan dan stok bertambah. | Catatan barang masuk tersimpan dan stok barang bertambah sesuai jumlah yang dicatat. | Sesuai |
+| 5 | Barang masuk | Isian wajib kosong atau jumlah kurang dari 1. | Pesan kesalahan tampil; data yang diisi dipertahankan. | Sistem menolak isian yang tidak valid, menampilkan pesan kesalahan, dan mempertahankan data yang sudah diisi. | Sesuai |
+| 6 | Transaksi barang dan jasa sablon | Pilih barang, jumlah per ukuran, tambah jasa sablon. | Harga barang, biaya jasa sablon, dan total pesanan ditampilkan. Nominal dan persentase DP dapat diisi saling bergantian dengan batas DP 60–100% dari total pesanan. | Harga barang, biaya jasa sablon, dan total pesanan berhasil dihitung otomatis. Nominal DP dan persentasenya saling menyesuaikan dengan batas 60–100%. | Sesuai |
+| 7 | Simpan order | Data pelanggan dilengkapi lalu order disimpan. | Order dan detail tersimpan dengan status Belum Lunas; stok berkurang sesuai jumlah barang yang dipesan. | Order dan rincian pesanan tersimpan. Status pembayaran ditampilkan sebagai Belum Lunas dan stok barang berkurang sesuai jumlah pesanan. | Sesuai |
+| 8 | Pembayaran | Nominal kurang dari sisa piutang. | Pembayaran tersimpan; sisa piutang diperbarui; status tetap Belum Lunas. | Pembayaran sebagian tersimpan dan sisa tagihan berkurang. Status order tetap Belum Lunas. | Sesuai |
+| 9 | Pelunasan piutang | Nominal sama dengan sisa piutang. | Sisa piutang nol; status menjadi Lunas. | Pelunasan tersimpan, sisa tagihan menjadi Rp0, dan status order berubah menjadi Lunas. | Sesuai |
+| 10 | Pembayaran tidak valid | Nominal tidak valid. | Pesan kesalahan tampil; data dipertahankan. | Sistem menolak nominal pembayaran yang tidak valid, menampilkan pesan kesalahan, dan tidak menyimpan pembayaran tersebut. | Sesuai |
+| 11 | Member dan poin | Tambah member, kelola poin dan penukaran. | Data member, poin, dan riwayat poin tersimpan sesuai aturan poin. | Data member, perubahan poin, penukaran, dan riwayat poin tersimpan sesuai pengaturan. | Sesuai |
+| 12 | Hak akses | Kasir mencoba mengelola barang atau fungsi khusus Admin. | Akses tidak diberikan; Kasir hanya melihat daftar barang. | Kasir tidak dapat mengakses fungsi khusus Admin, tetapi tetap dapat melihat daftar barang sesuai hak aksesnya. | Sesuai |
+| 13 | Keuangan | Pembayaran order dicatat; pembelian stok dicatat melalui Barang Masuk; Admin atau Kasir mencatat pengeluaran operasional. | Pemasukan dan pengeluaran tercatat dengan jenis masuk atau keluar dan tampil pada daftar keuangan. | Pemasukan dari pembayaran order tercatat pada keuangan. Pembelian stok melalui Barang Masuk tercatat sebagai pengeluaran, sedangkan pengeluaran operasional lainnya dicatat melalui Keuangan → Catat Pengeluaran. Seluruhnya tampil pada daftar keuangan. | Sesuai |
+| 14 | Laporan operasional | Admin membuka laporan operasional dan mengekspor laporan penjualan. | Laporan operasional tampil; laporan penjualan dapat diekspor. | Laporan tampil sesuai data yang tersimpan dan laporan penjualan berhasil diekspor ke Excel. | Sesuai |
+| 15 | Pengelolaan barang berbahan kain | Admin menambahkan data barang dengan jenis bahan kain. | Data barang berbahan kain berhasil disimpan dan ditampilkan pada daftar barang. | Data barang berbahan kain berhasil disimpan dan tampil pada Daftar Barang. | Sesuai |
+| 16 | Satuan persediaan barang | Pengguna mencatat barang masuk berbahan kain menggunakan satuan meter atau gulungan. | Sistem menyimpan jumlah barang masuk sesuai satuan yang dipilih dan memperbarui persediaan. | Barang masuk berbahan kain berhasil dicatat menggunakan satuan yang dipilih. Jumlah persediaan diperbarui sesuai satuan tersebut. | Sesuai |
+| 17 | Transaksi jasa Maklon sablon | Pengguna menambahkan layanan Maklon sablon pada transaksi. | Sistem dapat mencatat layanan Maklon sablon beserta rincian dan biaya layanan pada order. | Layanan Maklon sablon berhasil ditambahkan dan dicatat pada order beserta deskripsi layanan dan biaya yang dimasukkan. | Sesuai |
+| 18 | Pengaturan jenis tinta sablon | Pengguna memilih jasa sablon dan sistem menampilkan pilihan jenis tinta sesuai layanan yang digunakan. | Pilihan jenis tinta ditampilkan sesuai jenis jasa sablon yang dipilih dan dapat disimpan pada rincian order. | Pilihan Jenis Tinta tampil dan wajib diisi saat transaksi menyertakan jasa sablon. Data tinta tersimpan pada rincian order. | Sesuai |
+
+Keterangan: Status baris 1–14 mengacu pada hasil pengujian yang telah dicatat. Status baris 15–18 dicatat sesuai konfirmasi pengguna; pengujian tersebut belum dijalankan secara independen dalam sesi ini.
 
 ### 1.2 Product Vision
 
@@ -138,6 +181,7 @@ Indikator tersebut merupakan kriteria fungsional prototipe, bukan hasil pengukur
 ### FR-03: Barang Masuk dan Stok
 
 - Pengguna dengan akses dapat mencatat barang masuk beserta barang, jumlah, harga modal, tanggal, dan keterangan yang diperlukan.
+- Untuk kain yang belum terdaftar, pengguna dapat mengetik nama barang baru dan memilih satuan meter, gulungan, atau kilogram (kg); jumlah stok serta harga modal dicatat mengikuti satuan yang dipilih.
 - Data barang masuk yang valid menambah stok barang.
 - Penerimaan yang dicatat sebagai pembelian dan memiliki nilai biaya membuat catatan pengeluaran pembelian pada keuangan secara otomatis.
 - Pada transaksi pesanan, stok dikurangi saat barang ditambahkan ke keranjang. Perubahan atau reset keranjang menyesuaikan kembali reservasi stok. Setelah pesanan disimpan, stok tetap berkurang sesuai barang yang dipesan.
@@ -302,7 +346,7 @@ Produk memenuhi kebutuhan fungsional prototipe apabila:
 - Catatan pengeluaran dapat disimpan dengan keterangan dan bukti opsional.
 - Filter laporan diterapkan pada data yang ditampilkan dan pada ekspor.
 
-Pada pengujian fungsional yang dicatat, 14 skenario dinyatakan sesuai kebutuhan. Evaluasi pengguna prototipe dilakukan dalam satu iterasi bersama P1 dan K1 pada 12 November 2026. Prototipe belum sepenuhnya dipakai untuk operasional harian; data stok perlu direkonsiliasi dengan persediaan fisik sebelum dijadikan acuan penuh.
+Pada hasil Black Box Testing Tabel 4.3, 18 skenario dinyatakan sesuai kebutuhan. Hasil untuk skenario 1–14 berasal dari pengujian yang telah dicatat; hasil skenario 15–18 ditambahkan berdasarkan konfirmasi pengguna dan belum dijalankan secara independen dalam sesi ini. Evaluasi pengguna dilakukan dalam dua iterasi: bersama P1 dan K1 pada 12 November 2026, kemudian klarifikasi bersama P1 pada 23 November 2026. Prototipe belum sepenuhnya dipakai untuk operasional harian; data stok perlu direkonsiliasi dengan persediaan fisik sebelum dijadikan acuan penuh.
 
 ### 13. Teknologi dan Menjalankan Aplikasi
 
@@ -322,5 +366,11 @@ php artisan serve
 ```
 
 Pastikan penyimpanan Laravel telah dikonfigurasi untuk fitur unggah bukti. Jangan memasukkan kredensial, kata sandi, atau bukti transaksi pelanggan ke repositori.
+
+### 14. Link Website dan Isi Repository
+
+Website prototipe SFNite Industries: [https://sfinate.umadev.online](https://sfinate.umadev.online).
+
+Repository ini memuat PRD pada README, `CHANGELOG.md`, source code aplikasi PHP/Laravel (`app/`, `routes/`, `resources/`), serta struktur dan perubahan database melalui `database/migrations/` dan data awal melalui `database/seeders/`. Dependensi aplikasi dicatat dalam `composer.json` dan `package.json`; salin `.env.example` menjadi `.env` untuk konfigurasi lokal.
 
 **End of PRD v2.0**
